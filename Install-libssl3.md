@@ -20,7 +20,7 @@ Do all the following as root.
   ```
 * Add the Jammy repository to the apt sources:
   ```
-  echo 'deb http://mirror.servers.com/ubuntu/ jammy main' >/etc/apt/sources.list.d/jammy.list
+  echo 'deb https://mirror.servers.com/ubuntu/ jammy main' >/etc/apt/sources.list.d/jammy.list
   ```
 * Pin `libssl3` to the jammy version in apt preferences. This overrides the Default-Release above, just for the libssl3 package.
   ```
@@ -32,7 +32,7 @@ Do all the following as root.
   ```
 * Install `libssl3`:
   ```
-  apt install libssl3
+  apt update && apt install libssl3
   ```
 
 ### Later, when Jammy is officially released, delete all 3 files created above
