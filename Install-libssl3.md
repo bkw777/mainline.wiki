@@ -18,9 +18,9 @@ Do all the following as root.
   ```
   echo 'APT::Default-Release "impish";' >/etc/apt/apt.conf.d/000local
   ```
-* Add the Jammy repository to the apt sources:
+* Add the Jammy repository to the apt sources. If your system isn't "impish", change that below.
   ```
-  echo 'deb https://mirror.servers.com/ubuntu/ jammy main' >/etc/apt/sources.list.d/jammy.list
+  awk '($1$3$4=="debimpishmain"){$3="jammy" ;print}' /etc/apt/sources.list >/etc/apt/sources.list.d/jammy.list
   ```
 * Pin `libssl3` to the jammy version in apt preferences. This overrides the Default-Release above, just for the libssl3 package.
   ```
